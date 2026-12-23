@@ -44,14 +44,14 @@ $latest = trt_get_articles(['posts_per_page' => 6, 'exclude' => $used]);
             <?php trt_ad_slot('home', '728 × 90'); ?>
 
             <div class="category-columns">
-                <?php foreach (trt_get_all_categories() as $slug => $category) :
+                <?php foreach (trt_site_categories() as $slug => $category) :
                     $articles = trt_get_articles(['category' => $slug, 'posts_per_page' => 4]);
                     if (!$articles) {
                         continue;
                     }
                     ?>
                     <section class="block">
-                        <?php trt_section_header($category['name'], trt_category_url($slug)); ?>
+                        <?php trt_section_header($category['name'], $category['url']); ?>
                         <?php foreach ($articles as $article) trt_card($article, 'row'); ?>
                     </section>
                 <?php endforeach; ?>

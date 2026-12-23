@@ -4,7 +4,7 @@ Theme URI: https://trttamiloli.com
 Author: TRT Tamil Olli Digital Team
 Author URI: https://trttamiloli.com
 Description: Tamil news theme for TRT தமிழ் ஒலி, serving readers in Sri Lanka, Tamil Nadu and the global Tamil diaspora.
-Version: 2.0.0
+Version: 2.1.0
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: trt-tamil-olli
@@ -572,7 +572,7 @@ a.card-category:hover { text-decoration: underline; }
 .prose blockquote { margin: 1.6em 0; padding-left: 20px; border-left: 4px solid var(--red); color: var(--heading); font-size: 1.1em; }
 .prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
 .prose th, .prose td { padding: 8px 12px; border: 1px solid var(--line); }
-.prose iframe { max-width: 100%; }
+
 .article > .tags { margin-bottom: 36px; }
 
 .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px; }
@@ -580,6 +580,11 @@ a.card-category:hover { text-decoration: underline; }
 
 .author-bio { margin-bottom: 36px; padding: 20px; border-radius: 6px; background: var(--surface); }
 .author-bio h2 { font-size: 1.15rem; }
+
+/* Source credit on imported stories */
+.source-credit { margin-bottom: 24px; color: var(--muted); }
+.source-credit a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.prose iframe { width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; }
 
 /* ---------- Forms and comments ---------- */
 

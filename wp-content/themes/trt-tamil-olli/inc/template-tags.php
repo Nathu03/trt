@@ -54,11 +54,8 @@ function trt_primary_nav($class) {
         }
     }
     $items = [[home_url('/'), 'முகப்பு', $view === 'home']];
-    foreach (trt_get_all_categories() as $slug => $category) {
-        $url = trt_category_url($slug);
-        if ($url) {
-            $items[] = [$url, $category['name'], $slug === $current];
-        }
+    foreach (trt_site_categories() as $slug => $category) {
+        $items[] = [$category['url'], $category['name'], $slug === $current];
     }
     echo '<ul class="' . esc_attr($class) . '">';
     foreach ($items as [$url, $name, $active]) {

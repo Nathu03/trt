@@ -53,6 +53,10 @@ get_header();
                 } ?>
             </div>
 
+            <?php if (!empty($article['source_url'])) : ?>
+                <p class="source-credit">மூலம்: <a href="<?php echo esc_url($article['source_url']); ?>" rel="noopener"><?php echo esc_html(preg_replace('/^www\./', '', parse_url($article['source_url'], PHP_URL_HOST))); ?></a></p>
+            <?php endif; ?>
+
             <?php if ($article['tags']) : ?>
                 <div class="tags" aria-label="தலைப்புகள்">
                     <?php if (trt_is_preview()) :
@@ -65,7 +69,7 @@ get_header();
                 </div>
             <?php endif; ?>
 
-            <?php if (!trt_is_preview() && get_the_author_meta('description')) : ?>
+            <?php if (!trt_is_preview() && empty($article['source_url']) && get_the_author_meta('description')) : ?>
                 <section class="author-bio">
                     <h2><?php the_author_posts_link(); ?></h2>
                     <p><?php echo esc_html(get_the_author_meta('description')); ?></p>

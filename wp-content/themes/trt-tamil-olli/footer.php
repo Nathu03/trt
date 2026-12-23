@@ -17,10 +17,8 @@ $footer_pages = [
         <div>
             <h2>செய்திகள்</h2>
             <ul class="footer-links footer-links-wide">
-                <?php foreach (trt_get_all_categories() as $slug => $category) : ?>
-                    <?php if ($url = trt_category_url($slug)) : ?>
-                        <li><a href="<?php echo esc_url($url); ?>"><?php echo esc_html($category['name']); ?></a></li>
-                    <?php endif; ?>
+                <?php foreach (trt_site_categories() as $category) : ?>
+                    <li><a href="<?php echo esc_url($category['url']); ?>"><?php echo esc_html($category['name']); ?></a></li>
                 <?php endforeach; ?>
             </ul>
         </div>

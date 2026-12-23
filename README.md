@@ -37,3 +37,12 @@ List endpoints accept `page` and `per_page` (max 50). Add `content=0` to leave o
 ## Deploying
 
 Copy `.vscode/sftp.example.json` to `.vscode/sftp.json` and fill in your details. That file is ignored by git: never commit credentials.
+
+## Importing news from another WordPress site
+
+Under **Posts > News Import**, enter the source site's address and choose *Import now*, or turn on the 15-minute check. For a large archive, run `wp trt-import` on the server.
+
+- Imported stories are ordinary posts. Write your own under Posts > Add New; both appear together.
+- Matching sections use the theme's categories. Others are created with their original name and parent.
+- Changes at the source are copied, except to stories you edited or trashed here. Stories deleted at the source stay here.
+- Featured images are copied. Images inside articles still load from the source site.

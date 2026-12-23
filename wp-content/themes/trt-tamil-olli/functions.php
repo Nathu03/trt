@@ -8,7 +8,7 @@ if (!defined('ABSPATH') && !defined('TRT_LOCAL_PREVIEW')) {
     exit;
 }
 
-define('TRT_VERSION', '2.0.0');
+define('TRT_VERSION', '2.1.0');
 
 require_once __DIR__ . '/inc/demo-data.php';
 require_once __DIR__ . '/inc/pages-data.php';
@@ -20,8 +20,10 @@ require_once __DIR__ . '/inc/rest.php';
 require_once __DIR__ . '/inc/contact.php';
 if (!trt_is_preview()) {
     require_once __DIR__ . '/inc/wordpress.php';
+    require_once __DIR__ . '/inc/importer.php';
     if (is_admin()) {
         require_once __DIR__ . '/inc/admin.php';
+        require_once __DIR__ . '/inc/importer-admin.php';
     }
 }
 

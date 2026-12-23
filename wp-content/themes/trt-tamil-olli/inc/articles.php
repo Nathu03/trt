@@ -83,6 +83,38 @@ function trt_category_slug($term) {
     return $term->slug;
 }
 
+/**
+ * Categories to show in the menu, footer and front page: the theme's own, then any other
+ * top-level category that has posts (for example, ones created by the news import).
+ */
+function trt_site_categories() {
+    static $list = null;
+    if ($list !== null) {
+        return $list;
+    }
+    $list = [];
+    $shown = [];
+    foreach (trt_get_all_categories() as $slug => $category) {
+        $url = trt_category_url($slug);
+        if ($url) {
+            $list[$slug] = ['name' => $category['name'], 'url' => $url];
+            if (!trt_is_preview()) {
+                $shown[] = trt_category_term($slug)->term_id;
+            }
+        }
+    }
+    if (!trt_is_preview()) {
+        $others = get_categories([
+            'parent' => 0, 'hide_empty' => true, 'orderby' => 'count', 'order' => 'DESC', 'number' => 6,
+            'exclude' => array_merge($shown, [(int) get_option('default_category')]),
+        ]);
+        foreach ($others as $term) {
+            $list[$term->slug] = ['name' => trt_plain_text($term->name), 'url' => get_category_link($term)];
+        }
+    }
+    return $list;
+}
+
 function trt_find_page($key) {
     static $found = [];
     if (!array_key_exists($key, $found)) {
@@ -124,6 +156,9 @@ function trt_plain_text($html) {
 function trt_article_from_post($post, $with_content = false) {
     $categories = get_the_category($post->ID);
     $category = $categories ? $categories[0] : null;
+    if ($category && $category->slug === 'uncategorized') {
+        $category = null; // Readers see the general label instead.
+    }
     $tags = get_the_tags($post->ID);
     $time = get_post_timestamp($post);
 
@@ -140,7 +175,8 @@ function trt_article_from_post($post, $with_content = false) {
         'image_card'    => get_the_post_thumbnail_url($post, 'trt-card-medium') ?: trt_placeholder_image(),
         'image_caption' => trt_plain_text(get_the_post_thumbnail_caption($post)),
         'excerpt'       => trt_plain_text(get_the_excerpt($post)),
-        'author'        => get_the_author_meta('display_name', $post->post_author),
+        'author'        => get_post_meta($post->ID, '_trt_source_author', true) ?: get_the_author_meta('display_name', $post->post_author),
+        'source_url'    => trt_source_url($post->ID),
         'date'          => wp_date('Y-m-d', $time),
         'time'          => wp_date('g:i A', $time),
         'published'     => wp_date('c', $time),
