@@ -1,0 +1,11 @@
+{
+    "name": "Hostinger",
+    "host": "YOUR_HOST",
+    "protocol": "sftp",
+    "port": 65002,
+    "username": "YOUR_USERNAME",
+    "privateKeyPath": "~/.ssh/id_ed25519",
+    "remotePath": "/home/YOUR_USERNAME/domains/trttamiloli.com/public_html",
+    "uploadOnSave": false,
+    "ignore": [".vscode", ".git", ".gitignore", ".DS_Store", "README.md"]
+}

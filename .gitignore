@@ -1,0 +1,12 @@
+# Editor deploy config holds server credentials: never commit it
+.vscode/sftp.json
+
+# WordPress core, uploads and local config
+/wp-admin/
+/wp-includes/
+/wp-*.php
+/wp-content/uploads/
+/wp-content/plugins/
+.env
+*.log
+.DS_Store

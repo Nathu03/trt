@@ -1,87 +1,9 @@
 <?php
 /**
- * TRT Tamil Olli - Demo Data Repository & Polyfills
- * Package: TRT Tamil Olli
+ * Category list and demo articles.
  */
-
-// WordPress Core Function Polyfills for Standalone Preview Environment
-if (!function_exists('add_action')) {
-    function add_action($tag, $function_to_add, $priority = 10, $accepted_args = 1) {}
-}
-if (!function_exists('add_theme_support')) {
-    function add_theme_support($feature, $args = null) {}
-}
-if (!function_exists('register_nav_menus')) {
-    function register_nav_menus($locations = []) {}
-}
-if (!function_exists('wp_enqueue_style')) {
-    function wp_enqueue_style($handle, $src = '', $deps = [], $ver = false, $media = 'all') {}
-}
-if (!function_exists('esc_html__')) {
-    function esc_html__($text, $domain = 'default') { return $text; }
-}
-if (!function_exists('get_stylesheet_uri')) {
-    function get_stylesheet_uri() { return '/wp-content/themes/trt-tamil-olli/style.css'; }
-}
-if (!function_exists('get_post_meta')) {
-    function get_post_meta($post_id, $key = '', $single = false) { return 1420; }
-}
-if (!function_exists('delete_post_meta')) {
-    function delete_post_meta($post_id, $key, $value = '') {}
-}
-if (!function_exists('add_post_meta')) {
-    function add_post_meta($post_id, $key, $value, $unique = false) {}
-}
-if (!function_exists('update_post_meta')) {
-    function update_post_meta($post_id, $key, $value, $prev_value = '') {}
-}
-if (!function_exists('get_option')) {
-    function get_option($option, $default = false) { return false; }
-}
-if (!function_exists('update_option')) {
-    function update_option($option, $value, $autoload = null) {}
-}
-if (!function_exists('set_post_thumbnail_size')) {
-    function set_post_thumbnail_size($width, $height, $crop = false) {}
-}
-if (!function_exists('add_image_size')) {
-    function add_image_size($name, $width = 0, $height = 0, $crop = false) {}
-}
-if (!function_exists('esc_html')) {
-    function esc_html($text) {
-        return htmlspecialchars((string)$text, ENT_QUOTES, 'UTF-8');
-    }
-}
-if (!function_exists('esc_attr')) {
-    function esc_attr($text) {
-        return htmlspecialchars((string)$text, ENT_QUOTES, 'UTF-8');
-    }
-}
-if (!function_exists('esc_url')) {
-    function esc_url($url) {
-        return filter_var((string)$url, FILTER_SANITIZE_URL);
-    }
-}
-if (!function_exists('is_single')) {
-    function is_single() {
-        return isset($_GET['p']);
-    }
-}
-if (!function_exists('body_class')) {
-    function body_class() {
-        echo 'class="trt-tamil-olli-newsroom"';
-    }
-}
-if (!function_exists('wp_head')) {
-    function wp_head() {}
-}
-if (!function_exists('wp_footer')) {
-    function wp_footer() {}
-}
-if (!function_exists('language_attributes')) {
-    function language_attributes() {
-        echo 'lang="ta"';
-    }
+if (!defined('ABSPATH') && !defined('TRT_LOCAL_PREVIEW')) {
+    exit;
 }
 
 function trt_get_all_categories() {
@@ -142,7 +64,7 @@ function trt_get_demo_articles() {
                 <p><strong>சென்னை:</strong> தமிழ்நாட்டின் தலைநகரான சென்னையில் அதிகரித்து வரும் போக்குவரத்து தேவைகளை பூர்த்தி செய்ய பல்வேறு நவீன உள்கட்டமைப்பு திட்டங்கள் இன்று அதிகாரப்பூர்வமாக தொடங்கி வைக்கப்பட்டன.</p>
                 <p>சென்னை மெட்ரோ ரயிலின் இரண்டாம் கட்ட விரிவாக்க பணிகளில் முக்கியமான புதிய சுரங்கப்பாதை வழித்தடம் மற்றும் உயர்மட்ட மேம்பால பணிகளுக்கு அடிக்கல் நாட்டப்பட்டது.</p>
                 <h2>தொழில்துறை வளர்ச்சிக்கு முன்னுரிமை</h2>
-                <p>விழாவில் உரையாற்றிய அரசுப் பிரதிநிதிகள், ஓசூர்,கோவை மற்றும் மதுரை ஆகிய நகரங்களிலும் தொழில்நுட்ப பூங்காக்கள் மற்றும் புதிய விரைவுச் சாலைகள் அமைக்கப்பட்டு வருவதாகக் குறிப்பிட்டனர்.</p>
+                <p>விழாவில் உரையாற்றிய அரசுப் பிரதிநிதிகள், ஓசூர், கோவை மற்றும் மதுரை ஆகிய நகரங்களிலும் தொழில்நுட்ப பூங்காக்கள் மற்றும் புதிய விரைவுச் சாலைகள் அமைக்கப்பட்டு வருவதாகக் குறிப்பிட்டனர்.</p>
                 <p>இதன் மூலம் அடுத்த 5 ஆண்டுகளில் தமிழ்நாட்டின் பொருளாதார வளர்ச்சி இலக்கான 1 டிரில்லியன் டாலர் இலக்கை எட்டுவது எளிதாகும் என தெரிவிக்கப்பட்டுள்ளது.</p>
             ',
             'author' => 'சென்னை செய்தியாளர்',
@@ -277,92 +199,3 @@ function trt_get_demo_articles() {
         ]
     ];
 }
-
-function trt_get_breaking_news_list() {
-    return [
-        'இலங்கையின் பொருளாதார மறுசீரமைப்பு நடவடிக்கைகள் குறித்து மத்திய வங்கி முக்கிய அறிவிப்பு!',
-        'தமிழ்நாட்டில் புதிய உள்கட்டமைப்பு மற்றும் சென்னை மெட்ரோ திட்டங்கள் துவக்கம்!',
-        'ஐக்கிய நாடுகள் சபையில் உலகளாவிய காலநிலை மாநாடு கையெழுத்தானது!',
-        'செயற்கை நுண்ணறிவு மற்றும் தமிழ் மொழி நுட்பத்தில் புதிய மைல்கல் சாதனை!'
-    ];
-}
-
-function trt_get_articles($args = []) {
-    if (function_exists('get_posts') && defined('ABSPATH')) {
-        $query_args = [
-            'post_type'      => 'post',
-            'post_status'    => 'publish',
-            'posts_per_page' => isset($args['posts_per_page']) ? intval($args['posts_per_page']) : 20,
-        ];
-        if (!empty($args['category']) && $args['category'] !== 'all') {
-            $query_args['category_name'] = $args['category'];
-        }
-        if (!empty($args['s'])) {
-            $query_args['s'] = $args['s'];
-        }
-
-        $wp_posts = get_posts($query_args);
-
-        if (!empty($wp_posts)) {
-            $articles = [];
-            foreach ($wp_posts as $post) {
-                $categories = get_the_category($post->ID);
-                $cat_name = !empty($categories) ? $categories[0]->name : 'செய்திகள்';
-                $cat_slug = !empty($categories) ? $categories[0]->slug : 'all';
-
-                $tags_arr = [];
-                $post_tags = get_the_tags($post->ID);
-                if ($post_tags) {
-                    foreach ($post_tags as $t) {
-                        $tags_arr[] = $t->name;
-                    }
-                }
-
-                $thumb_url = get_the_post_thumbnail_url($post->ID, 'trt-hero-large');
-                if (!$thumb_url) {
-                    $thumb_url = '/wp-content/themes/trt-tamil-olli/assets/images/sri_lanka.jpg';
-                }
-
-                $views = get_post_meta($post->ID, 'trt_post_views_count', true);
-                if ($views === '') $views = rand(500, 2500);
-
-                $articles[] = [
-                    'id'            => $post->ID,
-                    'title'         => get_the_title($post->ID),
-                    'slug'          => $post->post_name,
-                    'category'      => $cat_slug,
-                    'category_name' => $cat_name,
-                    'is_hero'       => false,
-                    'is_breaking'   => false,
-                    'image'         => $thumb_url,
-                    'image_caption' => get_the_post_thumbnail_caption($post->ID),
-                    'excerpt'       => get_the_excerpt($post->ID),
-                    'content'       => apply_filters('the_content', $post->post_content),
-                    'author'        => get_the_author_meta('display_name', $post->post_author),
-                    'date'          => get_the_date('Y-m-d', $post->ID),
-                    'time'          => get_the_date('g:i A', $post->ID),
-                    'views'         => intval($views),
-                    'tags'          => !empty($tags_arr) ? $tags_arr : ['செய்திகள்']
-                ];
-            }
-            return $articles;
-        }
-    }
-
-    // Fallback to Demo Repository
-    $all = trt_get_demo_articles();
-    if (!empty($args['category']) && $args['category'] !== 'all') {
-        $all = array_values(array_filter($all, fn($a) => $a['category'] === $args['category']));
-    }
-    if (!empty($args['s'])) {
-        $s = mb_strtolower($args['s'], 'UTF-8');
-        $all = array_values(array_filter($all, function($a) use ($s) {
-            return mb_stripos($a['title'], $s, 0, 'UTF-8') !== false ||
-                   mb_stripos($a['excerpt'], $s, 0, 'UTF-8') !== false ||
-                   mb_stripos($a['category_name'], $s, 0, 'UTF-8') !== false ||
-                   in_array($s, $a['tags']);
-        }));
-    }
-    return $all;
-}
-

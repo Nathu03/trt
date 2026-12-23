@@ -1,181 +1,64 @@
 <?php
 /**
- * TRT Tamil Olli Front Page Template
+ * Front page.
  */
-include __DIR__ . '/header.php';
+get_header();
 
-$all_articles = trt_get_articles();
-$lead_article = $all_articles[0] ?? null; // Primary Lead Story
-$secondary_heroes = array_slice($all_articles, 1, 3); // 3 Secondary Stories
-$latest_articles = array_slice($all_articles, 0, 6);
-
-$sri_lanka_articles = array_values(array_filter($all_articles, fn($a) => $a['category'] === 'sri-lanka'));
-$tn_articles = array_values(array_filter($all_articles, fn($a) => $a['category'] === 'tamil-nadu'));
-$world_articles = array_values(array_filter($all_articles, fn($a) => $a['category'] === 'world'));
+$lead = trt_get_lead_article();
+$used = $lead ? [$lead['id']] : [];
+$secondary = trt_get_articles(['posts_per_page' => 4, 'exclude' => $used]);
+$used = array_merge($used, array_column($secondary, 'id'));
+$latest = trt_get_articles(['posts_per_page' => 6, 'exclude' => $used]);
 ?>
+<main id="main" class="container">
+<?php if (!$lead) : ?>
+    <?php trt_empty_state('இன்னும் செய்திகள் வெளியிடப்படவில்லை', 'முதல் செய்தி வெளியானதும் இங்கே தோன்றும்.'); ?>
+<?php else : ?>
+    <h1 class="screen-reader-text">TRT தமிழ் ஒலி: இன்றைய செய்திகள்</h1>
 
-<main class="site-main container">
-    <!-- Hero News Section -->
-    <section class="hero-section">
-        <div class="hero-grid">
-            <!-- Lead Featured News Card -->
-            <article class="lead-card">
-                <div class="card-image-wrap">
-                    <a href="/?p=<?php echo $lead_article['id']; ?>">
-                        <img src="<?php echo esc_url($lead_article['image']); ?>" alt="<?php echo esc_attr($lead_article['title']); ?>" loading="eager">
-                    </a>
-                </div>
-                <div class="card-content">
-                    <span class="category-badge badge-red"><?php echo esc_html($lead_article['category_name']); ?></span>
-                    <h1 class="card-title">
-                        <a href="/?p=<?php echo $lead_article['id']; ?>">
-                            <?php echo esc_html($lead_article['title']); ?>
-                        </a>
-                    </h1>
-                    <p class="card-excerpt"><?php echo esc_html($lead_article['excerpt']); ?></p>
-                    <div class="meta-info">
-                        <span class="author-name"><i class="fas fa-user-edit"></i> <?php echo esc_html($lead_article['author']); ?></span>
-                        <span>•</span>
-                        <span><i class="far fa-clock"></i> <?php echo esc_html($lead_article['time']); ?></span>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Secondary Hero Stories Stack -->
-            <div class="hero-secondary-stack">
-                <?php foreach ($secondary_heroes as $sec) : ?>
-                    <article class="secondary-card">
-                        <div class="card-image-wrap">
-                            <a href="/?p=<?php echo $sec['id']; ?>">
-                                <img src="<?php echo esc_url($sec['image']); ?>" alt="<?php echo esc_attr($sec['title']); ?>">
-                            </a>
-                        </div>
-                        <div class="card-content">
-                            <div>
-                                <span class="category-badge" style="font-size: 0.7rem; padding: 2px 6px; margin-bottom: 4px;"><?php echo esc_html($sec['category_name']); ?></span>
-                                <h3 class="card-title">
-                                    <a href="/?p=<?php echo $sec['id']; ?>">
-                                        <?php echo esc_html($sec['title']); ?>
-                                    </a>
-                                </h3>
-                            </div>
-                            <div class="meta-info" style="font-size: 0.78rem;">
-                                <span><i class="far fa-clock"></i> <?php echo esc_html($sec['time']); ?></span>
-                            </div>
-                        </div>
-                    </article>
-                <?php endforeach; ?>
-
-                <!-- Small Native Ad Placement -->
-                <div class="ad-slot-box" style="padding: 12px; margin-top: 4px;">
-                    <span>விளம்பரம் / ADVERTISEMENT</span>
-                </div>
-            </div>
+    <section class="hero" aria-label="முதன்மைச் செய்திகள்">
+        <?php trt_card($lead, 'lead', 'h2'); ?>
+        <div class="hero-side">
+            <?php foreach ($secondary as $article) trt_card($article, 'row'); ?>
         </div>
     </section>
 
-    <!-- Main Content & Sidebar Layout -->
-    <div class="main-layout">
-        <div class="main-content-column">
-            
-            <!-- Latest News Section -->
-            <section style="margin-bottom: 44px;">
-                <div class="section-header">
-                    <h2 class="section-title">சமீபத்திய செய்திகள்</h2>
-                    <a href="/?cat=all" class="section-more-link">அனைத்து செய்திகளும் <i class="fas fa-arrow-right"></i></a>
-                </div>
+    <section class="listen-strip" data-listen-strip hidden>
+        <button type="button" class="listen-button" data-listen-headlines><?php echo trt_icon('play') . trt_icon('stop'); ?><span data-label="தலைப்புச் செய்திகளைக் கேளுங்கள்">தலைப்புச் செய்திகளைக் கேளுங்கள்</span></button>
+        <?php echo trt_wave(); ?>
+        <p data-listen-now><?php echo esc_html($lead['title']); ?></p>
+        <script type="application/json" data-headlines><?php echo wp_json_encode(array_column(array_merge([$lead], $secondary), 'title'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG); ?></script>
+    </section>
 
-                <div class="latest-grid">
-                    <?php foreach ($latest_articles as $art) : ?>
-                        <article class="medium-card">
-                            <div class="card-image-wrap">
-                                <a href="/?p=<?php echo $art['id']; ?>">
-                                    <img src="<?php echo esc_url($art['image']); ?>" alt="<?php echo esc_attr($art['title']); ?>" loading="lazy">
-                                </a>
-                            </div>
-                            <div class="card-content">
-                                <div>
-                                    <span class="category-badge"><?php echo esc_html($art['category_name']); ?></span>
-                                    <h3 class="card-title">
-                                        <a href="/?p=<?php echo $art['id']; ?>"><?php echo esc_html($art['title']); ?></a>
-                                    </h3>
-                                </div>
-                                <p class="card-excerpt"><?php echo esc_html($art['excerpt']); ?></p>
-                                <div class="meta-info">
-                                    <span><i class="far fa-clock"></i> <?php echo esc_html($art['time']); ?></span>
-                                </div>
-                            </div>
-                        </article>
-                    <?php endforeach; ?>
-                </div>
-            </section>
+    <div class="layout">
+        <div>
+            <?php if ($latest) : ?>
+                <section class="block">
+                    <?php trt_section_header('சமீபத்திய செய்திகள்', trt_view_url('latest'), 'அனைத்தும்'); ?>
+                    <div class="grid">
+                        <?php foreach ($latest as $article) trt_card($article); ?>
+                    </div>
+                </section>
+            <?php endif; ?>
 
-            <!-- Horizontal Ad Banner -->
-            <div style="margin-bottom: 40px;">
-                <div class="ad-slot-box" style="height: 100px; display: flex; align-items: center; justify-content: center;">
-                    <span>— விளம்பரம் / ADVERTISEMENT (728 x 90 Leaderboard) —</span>
-                </div>
+            <?php trt_ad_slot('home', '728 × 90'); ?>
+
+            <div class="category-columns">
+                <?php foreach (trt_get_all_categories() as $slug => $category) :
+                    $articles = trt_get_articles(['category' => $slug, 'posts_per_page' => 4]);
+                    if (!$articles) {
+                        continue;
+                    }
+                    ?>
+                    <section class="block">
+                        <?php trt_section_header($category['name'], trt_category_url($slug)); ?>
+                        <?php foreach ($articles as $article) trt_card($article, 'row'); ?>
+                    </section>
+                <?php endforeach; ?>
             </div>
-
-            <!-- Sri Lanka News Section -->
-            <section class="category-block-section">
-                <div class="section-header">
-                    <h2 class="section-title">இலங்கை செய்திகள்</h2>
-                    <a href="/?cat=sri-lanka" class="section-more-link">மேலும் செய்திகள் <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="category-block-grid">
-                    <?php foreach ($sri_lanka_articles as $art) : ?>
-                        <article class="secondary-card" style="padding: 16px;">
-                            <div class="card-image-wrap" style="width: 140px; height: 100px;">
-                                <a href="/?p=<?php echo $art['id']; ?>">
-                                    <img src="<?php echo esc_url($art['image']); ?>" alt="<?php echo esc_attr($art['title']); ?>">
-                                </a>
-                            </div>
-                            <div class="card-content">
-                                <h3 class="card-title">
-                                    <a href="/?p=<?php echo $art['id']; ?>"><?php echo esc_html($art['title']); ?></a>
-                                </h3>
-                                <div class="meta-info" style="margin-top: 8px;">
-                                    <span><i class="far fa-clock"></i> <?php echo esc_html($art['time']); ?></span>
-                                </div>
-                            </div>
-                        </article>
-                    <?php endforeach; ?>
-                </div>
-            </section>
-
-            <!-- Tamil Nadu News Section -->
-            <section class="category-block-section">
-                <div class="section-header">
-                    <h2 class="section-title">தமிழ்நாடு செய்திகள்</h2>
-                    <a href="/?cat=tamil-nadu" class="section-more-link">மேலும் செய்திகள் <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="category-block-grid">
-                    <?php foreach ($tn_articles as $art) : ?>
-                        <article class="secondary-card" style="padding: 16px;">
-                            <div class="card-image-wrap" style="width: 140px; height: 100px;">
-                                <a href="/?p=<?php echo $art['id']; ?>">
-                                    <img src="<?php echo esc_url($art['image']); ?>" alt="<?php echo esc_attr($art['title']); ?>">
-                                </a>
-                            </div>
-                            <div class="card-content">
-                                <h3 class="card-title">
-                                    <a href="/?p=<?php echo $art['id']; ?>"><?php echo esc_html($art['title']); ?></a>
-                                </h3>
-                                <div class="meta-info" style="margin-top: 8px;">
-                                    <span><i class="far fa-clock"></i> <?php echo esc_html($art['time']); ?></span>
-                                </div>
-                            </div>
-                        </article>
-                    <?php endforeach; ?>
-                </div>
-            </section>
-
         </div>
-
-        <!-- Editorial Sidebar -->
-        <?php include __DIR__ . '/sidebar.php'; ?>
+        <?php get_sidebar(); ?>
     </div>
+<?php endif; ?>
 </main>
-
-<?php include __DIR__ . '/footer.php'; ?>
+<?php get_footer();
